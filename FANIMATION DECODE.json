@@ -92,14 +92,14 @@ GET /api:1/phone
 -> {"id":6,"request":"get_me"}
 
 <- {"status":"ok","response":"provision_token","data":{"token":"<token>","expires_in":1691521373},"id":2}
-<- {"status":"ok","response":"lst_device","data":[{"owner":"user@example.com","device":"AABBCCDDEEFF000000000000","properties":{"displayName":"Fan","deviceHasBeenConfigured":true,<- "ignoreUpdateVersion":"0.0.0"},"role":"owner"}],"id":3}
+<- {"status":"ok","response":"lst_device","data":[{"owner":"xxxxx@xxxxx.xxx","device":"AABBCCDDEEFF000000000000","properties":{"displayName":"Fan","deviceHasBeenConfigured":true,<- "ignoreUpdateVersion":"0.0.0"},"role":"owner"}],"id":3}
 
 -> {"id":7,"request":"get","device":"AABBCCDDEEFF000000000000","data":null}
 
 <- {"status":"ok","response":"lst_group","data":[],"id":4}
 <- {"status":"ok","response":"get_user_data","data":{"groupDisplayOrder":[],"loginData":{"email":{"updateDate":"2023-07-09T19:02:52Z","createDate":"2000-01-01T00:00:00Z"}}},"id":5}
-<- {"status":"ok","response":"get_me","data":{"ifttt_link":{"status":1},"id":12345,"status":1,"email":"user@example.com","token":"<token>","alexa_link":{"status":0},"googlehome_link":{"status":0},"name":"user@example.com"},"id":6}
-<- {"status":"ok","response":"get","data":{"users":[{"role":"owner","email":"user@example.com"}],"status":{"H01":0,"H05":0,"H0D":0,"H06":0,"H0E":0,"H0B":0,"H00":0,"H0C":82,"H02":86},"fields":["H00","H01","H02","H0E","H06","H0B","H0D","H0C"],"profile":{"cert":{"validity":{"not_after":"01/01/00","not_before":"01/01/00"},"fingerprint":{"sha1":"0000000000000000000000000000000000000000"}},"module":{"firmware_version":"0.0.0","local_ip":"192.0.2.10","ssid":"my-wifi","mac_address":"AABBCCDDEEFF"},"esh":{"brand":"Fanimation","esh_version":"0.0.4","class":0,"device_id":"F","model":"OdynCustom-FDR1L2"}},"calendar":[],"device":"AABBCCDDEEFF000000000000","connected":1,"device_state":"idle"},"id":7}
+<- {"status":"ok","response":"get_me","data":{"ifttt_link":{"status":1},"id":12345,"status":1,"email":"xxxxx@xxxxx.xxx","token":"<token>","alexa_link":{"status":0},"googlehome_link":{"status":0},"name":"xxxxx@xxxxx.xxx"},"id":6}
+<- {"status":"ok","response":"get","data":{"users":[{"role":"owner","email":"xxxxx@xxxxx.xxx"}],"status":{"H01":0,"H05":0,"H0D":0,"H06":0,"H0E":0,"H0B":0,"H00":0,"H0C":82,"H02":86},"fields":["H00","H01","H02","H0E","H06","H0B","H0D","H0C"],"profile":{"cert":{"validity":{"not_after":"01/01/00","not_before":"01/01/00"},"fingerprint":{"sha1":"0000000000000000000000000000000000000000"}},"module":{"firmware_version":"0.0.0","local_ip":"192.0.2.10","ssid":"my-wifi","mac_address":"AABBCCDDEEFF"},"esh":{"brand":"Fanimation","esh_version":"0.0.4","class":0,"device_id":"F","model":"OdynCustom-FDR1L2"}},"calendar":[],"device":"AABBCCDDEEFF000000000000","connected":1,"device_state":"idle"},"id":7}
 -> {"id":8,"request":"set","device":"AABBCCDDEEFF000000000000","data":{"H00":1}}
 <- {"status":"ok","response":"set","id":8}
 

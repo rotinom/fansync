@@ -67,15 +67,21 @@ try:
     h = HttpApi()
 
     h.options_session()
-    credentials: Credentials = h.post_session(EMAIL, PASSWORD)
-    h.get_session(credentials)
+    # credentials: Credentials = h.post_session(EMAIL, PASSWORD)
+    # h.get_session(credentials)
+
+    credentials: Credentials = Credentials(id=10, token="<token>")
 
     if not credentials:
         raise AuthFailed()
 
     w = fansync.Websocket(credentials.token)
     w.connect()
-    w.login()
+
+    try:
+        w.login()
+    except:
+        w.close()
 
 
 

@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "response": "get",
+  "data": {
+    "users": [
+      {
+        "role": "owner",
+        "email": "user@example.com"
+      }
+    ],
+    "status": {
+      "H01": 0,
+      "H05": 0,
+      "H0D": 0,
+      "H06": 0,
+      "H0E": 0,
+      "H0B": 0,
+      "H00": 0,
+      "H0C": 96,
+      "H02": 86
+    },
+    "fields": [
+      "H00",
+      "H01",
+      "H02",
+      "H0E",
+      "H06",
+      "H0B",
+      "H0D",
+      "H0C"
+    ],
+    "profile": {
+      "cert": {
+        "validity": {
+          "not_after": "01/01/00",
+          "not_before": "01/01/00"
+        },
+        "fingerprint": {
+          "sha1": "0000000000000000000000000000000000000000"
+        }
+      },
+      "module": {
+        "firmware_version": "0.0.0",
+        "local_ip": "192.0.2.10",
+        "ssid": "my-wifi",
+        "mac_address": "AABBCCDDEEFF"
+      },
+      "esh": {
+        "brand": "Fanimation",
+        "esh_version": "0.0.4",
+        "class": 0,
+        "device_id": "F",
+        "model": "OdynCustom-FDR1L2"
+      }
+    },
+    "calendar": [],
+    "device": "AABBCCDDEEFF000000000000",
+    "connected": 1,
+    "device_state": "idle"
+  },
+  "id": 3
+}

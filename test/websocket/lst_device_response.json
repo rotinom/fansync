@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "response": "lst_device",
+  "data": [
+    {
+      "owner": "user@example.com",
+      "device": "AABBCCDDEEFF000000000000",
+      "properties": {
+        "displayName": "Fan",
+        "deviceHasBeenConfigured": true,
+        "ignoreUpdateVersion": "0.0.0"
+      },
+      "role": "owner"
+    }
+  ],
+  "id": 2
+}

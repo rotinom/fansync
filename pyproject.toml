@@ -14,11 +14,14 @@ classifiers = [
 license = "GPL-2.0-only"
 license-files = ["LICEN[CS]E*"]
 dependencies = [
-  "websocket-client",
-  "httpx",
-  "pydantic",
+  "aiohttp>=3.9",
+  "certifi",
+  "pydantic>=2",
   "bidict",
 ]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-asyncio"]
 
 [project.urls]
 Homepage = "https://github.com/rotinom/fansync"
@@ -33,6 +36,10 @@ packages = ["open_fansync"]
 
 [tool.hatch.build.targets.sdist]
 include = ["/open_fansync", "/README.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["test"]
 
 [build-system]
 requires = ["hatchling >= 1.26", "hatch-vcs"]

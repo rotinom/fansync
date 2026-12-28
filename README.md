@@ -28,8 +28,50 @@ after that.*
 Install it as `open-fansync` and import it as `open_fansync`:
 
 ```python
-from open_fansync import HttpApi, Websocket
+import asyncio
+from open_fansync import FanSyncClient
+
+async def main():
+    async with FanSyncClient("you@example.com", "password") as client:
+        devices = await client.list_devices()
+        device_id = devices.data[0].device
+
+        # Status values are integers keyed by register, e.g. H00 = fan power.
+        state = await client.get_device(device_id)
+        print(state.data.status)
+
+        # Get pushed every change, from Home Assistant, the phone app or a wall control.
+        client.subscribe(lambda event: print(event.data.changes.status))
+
+        # Turn the fan on at 40%, and wait for the device itself to acknowledge.
+        await client.set_device(device_id, {"H00": 1, "H02": 40}, wait_for_device=True)
+
+asyncio.run(main())
 ```
+
+The library is async and built on `aiohttp`. Pass your own `aiohttp.ClientSession`
+as the third argument to share it (Home Assistant does this). [main.py](main.py)
+is a runnable example that prints every change as it happens.
+
+### Staying connected
+
+By default a dropped connection stays dropped: requests raise `NotConnected` until
+you call `login()` again. Pass `auto_reconnect=True` to have the client reconnect
+by itself instead. It retries quickly at first (1 s, doubling to 30 s) for three
+minutes, then once a minute until the cloud is back. Requests made meanwhile fail
+at once with `NotConnected` rather than each starting a login of their own. A
+rejected password stops the retries.
+
+```python
+client = FanSyncClient(email, password, auto_reconnect=True)
+client.on_disconnect(lambda: print("dropped"))
+client.on_reconnect_error(lambda err: print("still down:", err))
+client.on_reconnect(lambda: print("back; read anything you need again"))
+```
+
+Subscriptions carry over a reconnect, but changes made while disconnected were never
+pushed, so read the devices again in `on_reconnect`. `ReconnectPolicy` changes the
+timings.
 
 ## License
 Free to use under the [GPL v2](LICENSE).  If the GPL doesn't work for you

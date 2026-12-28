@@ -8,9 +8,9 @@
 - [x] `README.md` renders as the PyPI long description (`twine check` passes)
 - [x] GitHub workflow: `.github/workflows/publish-to-pypi.yml`
 - [x] Dry-run upload to TestPyPI
-- [ ] PyPI pending publisher: project `open-fansync`, owner `rotinom`, repo `fansync`,
+- [x] PyPI trusted publisher: project `open-fansync`, owner `rotinom`, repo `fansync`,
       workflow `publish-to-pypi.yml`, environment `pypi`
-- [ ] GitHub environment named `pypi` (Settings → Environments)
+- [x] GitHub environment named `pypi` (Settings → Environments)
 
 ## Each release
 - [ ] Commit and push to `main`
@@ -27,5 +27,5 @@ twine check dist/*
 ```
 
 ## Someday
-- [ ] Add tests (`test/` only holds captured JSON samples)
-- [ ] Run tests in CI
+- [x] Unit tests in `test/` (models and wire format, against captured app traffic)
+- [x] Run tests in CI (`.github/workflows/tests.yml`)

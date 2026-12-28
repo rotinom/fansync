@@ -1,6 +1,6 @@
 
 from typing import Optional
-from pydantic import BaseModel, Field, SecretStr, field_serializer
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_serializer
 
 from open_fansync.devices.light import field_mapping_
 
@@ -38,7 +38,10 @@ class Request(BaseModel):
 class SetRequest(Request):
     request: str = "set"
     device: str
-    data: dict[str, str]
+    # The cloud acknowledges string values but the device ignores them, so
+    # values are sent as integers. Numeric strings such as "40" are converted;
+    # anything else is rejected.
+    data: dict[str, int]
 
 
 class Response(BaseModel):
@@ -89,19 +92,27 @@ class WsLoginResponse(WsResponse):
 
 
 class ListDevicesRequest(Request):
-    pass
+    request: str = "lst_device"
 
 
 class ListDevicesResponse(Response):
     class Properties(BaseModel):
-        displayName: str
-        deviceHasBeenConfigured: bool
-        ignoreUpdateVersion: str
+        # Fields vary between accounts and app versions; only the name is
+        # needed, and anything else the cloud sends is kept.
+        model_config = ConfigDict(extra="allow")
+
+        displayName: str = ""
+        deviceHasBeenConfigured: Optional[bool] = None
+        ignoreUpdateVersion: Optional[str] = None
+        # Capability hints set in the phone app. Trust them only when True:
+        # a fan with no light kit may simply never have had the flag set.
+        hideLightDimmer: Optional[bool] = None
+        hideFanDirection: Optional[bool] = None
 
     class Device(BaseModel):
-        owner: str = None
-        device: str = None
-        role: str = None
+        owner: Optional[str] = None
+        device: Optional[str] = None
+        role: Optional[str] = None
         properties: 'Properties'
 
     data: list[Device]
@@ -120,35 +131,35 @@ class User(BaseModel):
 class GetDeviceResponse(Response):
 
     class Module(BaseModel):
-        firmware_version: str
-        local_ip: str
-        ssid: str
-        mac_address: str
+        firmware_version: str = ""
+        local_ip: Optional[str] = None
+        ssid: Optional[str] = None
+        mac_address: str = ""
 
     class Esh(BaseModel):
-        brand: str
-        esh_version: str
-        class_: int = Field(alias="class")  # keyword in Python
-        device_id: str
-        model: str
+        brand: str = ""
+        esh_version: Optional[str] = None
+        class_: Optional[int] = Field(default=None, alias="class")  # keyword in Python
+        device_id: Optional[str] = None
+        model: str = ""
 
     class Data(BaseModel):
 
         class Profile(BaseModel):
-            module: 'GetDeviceResponse.Module'  # forward reference
-            esh: 'GetDeviceResponse.Esh'        # forward reference
+            # Either part can be missing, e.g. for a device that is offline;
+            # the status is still usable.
+            module: 'GetDeviceResponse.Module' = Field(default_factory=lambda: GetDeviceResponse.Module())
+            esh: 'GetDeviceResponse.Esh' = Field(default_factory=lambda: GetDeviceResponse.Esh())
+            # The device certificate ("cert") is not modelled and is ignored.
 
-            class Config:
-                exclude = ['cert']
-
-        users: list[User]
+        users: list[User] = []
         status: dict[str, int]
-        fields: list[str]
-        profile: Profile
+        fields: list[str] = []
+        profile: Profile = Field(default_factory=lambda: GetDeviceResponse.Data.Profile())
         # calendar - excluded
         device: str
-        connected: int
-        device_state: str
+        connected: Optional[int] = None
+        device_state: Optional[str] = None
 
         # Not doing it this way right now.
         # def get_fan_percent(self):
